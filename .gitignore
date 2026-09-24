@@ -144,3 +144,36 @@ Desktop.ini
 *.ini
 /.idea/
 .zread/wiki/drafts/
+
+######################
+# Node.js
+######################
+node_modules/
+
+######################
+# Frontend build output
+######################
+dist/
+
+######################
+# Tauri / Rust
+######################
+src-tauri/target/
+src-tauri/gen/
+
+######################
+# Editor history
+######################
+.history/
+
+######################
+# Build artifacts
+######################
+*.exe
+*.msi
+*.nsis
+
+######################
+# Backup files
+######################
+*.bak

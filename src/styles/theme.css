@@ -1,0 +1,139 @@
+/**
+ * LinkMover 主题 CSS — 浅色/深色 CSS 变量 + Tailwind 指令
+ * @author litiewang
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── 浅色主题 CSS 变量 ─── */
+:root {
+  --lm-bg: #F8FAFC;
+  --lm-card: #FFFFFF;
+  --lm-primary: #3B82F6;
+  --lm-primary-hover: #2563EB;
+  --lm-success: #22C55E;
+  --lm-warning: #F59E0B;
+  --lm-danger: #EF4444;
+  --lm-text: #1E293B;
+  --lm-text-secondary: #64748B;
+  --lm-border: #E2E8F0;
+  --lm-hover: #F1F5F9;
+  --lm-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --lm-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* ─── 深色主题 CSS 变量 ─── */
+.dark {
+  --lm-bg: #0F172A;
+  --lm-card: #1E293B;
+  --lm-primary: #60A5FA;
+  --lm-primary-hover: #3B82F6;
+  --lm-success: #4ADE80;
+  --lm-warning: #FBBF24;
+  --lm-danger: #F87171;
+  --lm-text: #F1F5F9;
+  --lm-text-secondary: #94A3B8;
+  --lm-border: #334155;
+  --lm-hover: #334155;
+  --lm-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --lm-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── 基础样式 ─── */
+@layer base {
+  body {
+    @apply bg-lm-bg text-lm-text;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+      'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    @apply bg-lm-dark-bg text-lm-dark-text;
+  }
+}
+
+/* ─── 组件层样式 ─── */
+@layer components {
+  /* 卡片 */
+  .lm-card {
+    @apply rounded-xl border border-lm-border bg-lm-card p-4;
+    box-shadow: var(--lm-shadow);
+  }
+
+  .dark .lm-card {
+    @apply border-lm-dark-border bg-lm-dark-card;
+  }
+
+  /* 主按钮 */
+  .lm-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg
+      bg-lm-primary px-4 py-2 text-sm font-medium text-white
+      transition-colors hover:bg-lm-primary-hover
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* 次按钮 */
+  .lm-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg
+      border border-lm-border bg-lm-card px-4 py-2 text-sm font-medium
+      text-lm-text transition-colors hover:bg-lm-hover
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .dark .lm-btn-secondary {
+    @apply border-lm-dark-border bg-lm-dark-card text-lm-dark-text hover:bg-lm-dark-hover;
+  }
+
+  /* 导航项 */
+  .lm-nav-item {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium
+      text-lm-text-secondary transition-colors hover:bg-lm-hover hover:text-lm-text;
+  }
+
+  .lm-nav-item-active {
+    @apply bg-lm-primary text-white hover:bg-lm-primary-hover hover:text-white;
+  }
+
+  .dark .lm-nav-item {
+    @apply text-lm-dark-text-secondary hover:bg-lm-dark-hover hover:text-lm-dark-text;
+  }
+
+  /* 进度条 */
+  .lm-progress-bar {
+    @apply h-2 w-full overflow-hidden rounded-full bg-lm-border;
+  }
+
+  .lm-progress-fill {
+    @apply h-full rounded-full bg-lm-primary transition-all duration-300;
+  }
+
+  .dark .lm-progress-bar {
+    @apply bg-lm-dark-border;
+  }
+}
+
+/* ─── 滚动条 ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-lm-border;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-lm-dark-border;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-lm-text-secondary;
+}

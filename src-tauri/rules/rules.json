@@ -1,0 +1,4395 @@
+{
+  "version": "2.0.0",
+  "rules": [
+    {
+      "id": "docker",
+      "name": "Docker",
+      "icon": "docker",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Docker"
+        ],
+        "macos": [
+          "~/Library/Containers/com.docker.docker"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Docker Desktop",
+        "com.docker.service",
+        "wslservice"
+      ],
+      "stopCommand": {
+        "windows": "wsl --shutdown && net stop com.docker.service",
+        "macos": "osascript -e 'quit app \"Docker\"'"
+      },
+      "excludePatterns": [
+        "*.log",
+        "tmp/*"
+      ],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "jetbrains-cache",
+      "name": "JetBrains 缓存",
+      "icon": "jetbrains",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\JetBrains"
+        ],
+        "macos": [
+          "~/Library/Caches/JetBrains"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "idea64",
+        "pycharm64",
+        "webstorm64"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "jetbrains-config",
+      "name": "JetBrains 配置",
+      "icon": "jetbrains",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\JetBrains"
+        ],
+        "macos": [
+          "~/Library/Application Support/JetBrains"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "idea64",
+        "pycharm64"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "icon": "vscode",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Code"
+        ],
+        "macos": [
+          "~/Library/Application Support/Code"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Code"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "icon": "cursor",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Cursor"
+        ],
+        "macos": [
+          "~/Library/Application Support/Cursor"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Cursor"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "android-studio",
+      "name": "Android Studio",
+      "icon": "android",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Android"
+        ],
+        "macos": [
+          "~/Library/Android"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "studio64"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "gradle",
+      "name": "Gradle 缓存",
+      "icon": "gradle",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.gradle"
+        ],
+        "macos": [
+          "~/.gradle"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "maven",
+      "name": "Maven 仓库",
+      "icon": "maven",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.m2"
+        ],
+        "macos": [
+          "~/.m2"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo 缓存",
+      "icon": "rust",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.cargo"
+        ],
+        "macos": [
+          "~/.cargo"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "rustup",
+      "name": "Rustup 工具链",
+      "icon": "rust",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.rustup"
+        ],
+        "macos": [
+          "~/.rustup"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "go-build",
+      "name": "Go 构建缓存",
+      "icon": "go",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\go-build"
+        ],
+        "macos": [
+          "~/Library/Caches/go-build"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "bun",
+      "name": "Bun 缓存",
+      "icon": "bun",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.bun"
+        ],
+        "macos": [
+          "~/.bun"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "pip-cache",
+      "name": "pip 缓存",
+      "icon": "python",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\pip"
+        ],
+        "macos": [
+          "~/Library/Caches/pip"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "npm-cache",
+      "name": "npm 缓存",
+      "icon": "npm",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\npm-cache"
+        ],
+        "macos": [
+          "~/.npm"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "pnpm-store",
+      "name": "pnpm store",
+      "icon": "pnpm",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\pnpm"
+        ],
+        "macos": [
+          "~/Library/pnpm"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "yarn-cache",
+      "name": "Yarn 缓存",
+      "icon": "yarn",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Yarn"
+        ],
+        "macos": [
+          "~/Library/Caches/Yarn"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "pyenv",
+      "name": "Pyenv 版本",
+      "icon": "python",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.pyenv"
+        ],
+        "macos": [
+          "~/.pyenv"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "nvm",
+      "name": "NVM 版本",
+      "icon": "node",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\nvm"
+        ],
+        "macos": [
+          "~/.nvm"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "conda",
+      "name": "Conda 缓存",
+      "icon": "python",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.conda"
+        ],
+        "macos": [
+          "~/.conda"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "uv-cache",
+      "name": "uv 缓存",
+      "icon": "python",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\uv"
+        ],
+        "macos": [
+          "~/Library/Caches/uv"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "lark",
+      "name": "飞书",
+      "icon": "lark",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\LarkShell"
+        ],
+        "macos": [
+          "~/Library/Application Support/LarkShell"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Lark",
+        "Feishu"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "dingtalk",
+      "name": "钉钉",
+      "icon": "dingtalk",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\DingTalk"
+        ],
+        "macos": [
+          "~/Library/Application Support/DingTalk"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "DingTalk"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "wechat",
+      "name": "微信",
+      "icon": "wechat",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Tencent\\xwechat"
+        ],
+        "macos": [
+          "~/Library/Containers/com.tencent.xinWeChat"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "WeChat",
+        "Weixin"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "wps-kingsoft",
+      "name": "WPS",
+      "icon": "wps",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\kingsoft",
+          "%LOCALAPPDATA%\\kingsoft"
+        ],
+        "macos": [
+          "~/Library/Application Support/Kingsoft"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "wps",
+        "et",
+        "wpp"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "qq",
+      "name": "QQ",
+      "icon": "qq",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Tencent\\QQ"
+        ],
+        "macos": [
+          "~/Library/Containers/com.tencent.qq"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "QQ"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "icon": "notion",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Notion"
+        ],
+        "macos": [
+          "~/Library/Application Support/Notion"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Notion"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "yuque",
+      "name": "语雀",
+      "icon": "yuque",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\yuque-desktop"
+        ],
+        "macos": [
+          "~/Library/Application Support/yuque-desktop"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "yuque"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "feishu-lingjing",
+      "name": "飞书凌境",
+      "icon": "lark",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\LarkShell\\sdk_storage"
+        ],
+        "macos": [
+          "~/Library/Application Support/LarkShell/sdk_storage"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Lark"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "chrome",
+      "name": "Chrome 用户数据",
+      "icon": "chrome",
+      "category": "browser",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Google\\Chrome\\User Data"
+        ],
+        "macos": [
+          "~/Library/Application Support/Google/Chrome"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "chrome"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "edge",
+      "name": "Edge 用户数据",
+      "icon": "edge",
+      "category": "browser",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data"
+        ],
+        "macos": [
+          "~/Library/Application Support/Microsoft Edge"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "msedge"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "tabbit",
+      "name": "Tabbit Browser",
+      "icon": "tabbit",
+      "category": "browser",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Tabbit Browser"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Tabbit Browser"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "icon": "firefox",
+      "category": "browser",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Mozilla\\Firefox"
+        ],
+        "macos": [
+          "~/Library/Application Support/Firefox"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "firefox"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "anythingllm",
+      "name": "AnythingLLM",
+      "icon": "ai",
+      "category": "ai",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\anythingllm-desktop"
+        ],
+        "macos": [
+          "~/Library/Application Support/anythingllm-desktop"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "AnythingLLM"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "icon": "ai",
+      "category": "ai",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Doubao"
+        ],
+        "macos": [
+          "~/Library/Application Support/Doubao"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Doubao"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi Desktop",
+      "icon": "ai",
+      "category": "ai",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\kimi-desktop"
+        ],
+        "macos": [
+          "~/Library/Application Support/kimi-desktop"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Kimi"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama 模型",
+      "icon": "ai",
+      "category": "ai",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.ollama"
+        ],
+        "macos": [
+          "~/.ollama"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "ollama"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "icon": "ai",
+      "category": "ai",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.cache\\lm-studio"
+        ],
+        "macos": [
+          "~/Library/Application Support/LM Studio"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "LM Studio"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "icon": "ai",
+      "category": "ai",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\@comfyorgcomfyui-electron-updater"
+        ],
+        "macos": [
+          "~/Library/Application Support/ComfyUI"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "ComfyUI"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "openai-codex",
+      "name": "OpenAI Codex",
+      "icon": "ai",
+      "category": "ai",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\OpenAI"
+        ],
+        "macos": [
+          "~/Library/Containers/com.openai.chat"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Codex"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "adobe-cache",
+      "name": "Adobe 缓存",
+      "icon": "adobe",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Adobe",
+          "%LOCALAPPDATA%\\Adobe"
+        ],
+        "macos": [
+          "~/Library/Application Support/Adobe",
+          "~/Library/Caches/Adobe"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Adobe Premiere",
+        "Photoshop",
+        "AfterFX"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "davinci",
+      "name": "DaVinci Resolve",
+      "icon": "davinci",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Blackmagic Design"
+        ],
+        "macos": [
+          "~/Library/Application Support/Blackmagic Design"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Resolve"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "obs",
+      "name": "OBS Studio",
+      "icon": "obs",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\obs-studio"
+        ],
+        "macos": [
+          "~/Library/Application Support/obs-studio"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "obs64"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "blender",
+      "name": "Blender 缓存",
+      "icon": "blender",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Blender Foundation"
+        ],
+        "macos": [
+          "~/Library/Application Support/Blender"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "blender"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "wsl-ubuntu",
+      "name": "WSL Ubuntu",
+      "icon": "wsl",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Packages\\CanonicalGroupLimited.UbuntuonWindows"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "wslservice"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "orbstack",
+      "name": "OrbStack",
+      "icon": "orbstack",
+      "category": "container",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/.orbstack"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "OrbStack"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "utm",
+      "name": "UTM 虚拟机",
+      "icon": "vm",
+      "category": "container",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Containers/com.utmapp.UTM"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "UTM"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "parallels",
+      "name": "Parallels VM",
+      "icon": "vm",
+      "category": "container",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Parallels"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Parallels"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "crash-dumps",
+      "name": "崩溃转储",
+      "icon": "crash",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "C:\\CrashDumps"
+        ],
+        "macos": [
+          "~/Library/Logs/DiagnosticReports"
+        ]
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "windows-temp",
+      "name": "Windows 临时文件",
+      "icon": "temp",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "C:\\Windows\\Temp",
+          "%TEMP%"
+        ],
+        "macos": []
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright 浏览器",
+      "icon": "playwright",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\ms-playwright"
+        ],
+        "macos": [
+          "~/Library/Caches/ms-playwright"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "cypress",
+      "name": "Cypress",
+      "icon": "cypress",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Cypress"
+        ],
+        "macos": [
+          "~/Library/Caches/Cypress"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "icon": "steam",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "C:\\Program Files (x86)\\Steam\\steamapps"
+        ],
+        "macos": [
+          "~/Library/Application Support/Steam"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "steam"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "epic",
+      "name": "Epic Games",
+      "icon": "epic",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "C:\\Program Files\\Epic Games"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "EpicGamesLauncher"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "wegame",
+      "name": "WeGame",
+      "icon": "wegame",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "%ProgramFiles%\\Tencent\\WeGame"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "WeGame"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "baidu-netdisk",
+      "name": "百度网盘",
+      "icon": "baidu",
+      "category": "cloud",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\baidunetdisk"
+        ],
+        "macos": [
+          "~/Library/Application Support/baidunetdisk"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "baidunetdisk"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "aliyun-drive",
+      "name": "阿里云盘",
+      "icon": "aliyun",
+      "category": "cloud",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\aDrive"
+        ],
+        "macos": [
+          "~/Library/Application Support/aDrive"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "aDrive"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "thunder",
+      "name": "迅雷下载",
+      "icon": "thunder",
+      "category": "cloud",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\迅雷下载"
+        ],
+        "macos": [
+          "~/Downloads/迅雷下载"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Thunder"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "nutstore",
+      "name": "坚果云",
+      "icon": "nutstore",
+      "category": "cloud",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\NutstoreClient"
+        ],
+        "macos": [
+          "~/Library/Application Support/Nutstore"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "NutstoreClient"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify 缓存",
+      "icon": "spotify",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Spotify"
+        ],
+        "macos": [
+          "~/Library/Application Support/Spotify"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Spotify"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "netease-music",
+      "name": "网易云音乐",
+      "icon": "netease",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\CloudMusic"
+        ],
+        "macos": [
+          "~/Library/Containers/com.netease.163music"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "cloudmusic"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "logitech",
+      "name": "Logitech Options",
+      "icon": "logitech",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\LogiOptionsPlus"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "logioptionsplus"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "ima-copilot",
+      "name": "IMA Copilot",
+      "icon": "ai",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\ima.copilot"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "ima.copilot"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "apifox",
+      "name": "Apifox",
+      "icon": "apifox",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\apifox"
+        ],
+        "macos": [
+          "~/Library/Application Support/apifox"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Apifox"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "icon": "slack",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Slack"
+        ],
+        "macos": [
+          "~/Library/Application Support/Slack"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Slack"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "teams",
+      "name": "Microsoft Teams",
+      "icon": "teams",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Microsoft\\Teams"
+        ],
+        "macos": [
+          "~/Library/Application Support/Microsoft/Teams"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Teams"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "icon": "telegram",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Telegram Desktop"
+        ],
+        "macos": [
+          "~/Library/Application Support/Telegram Desktop"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Telegram"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "icon": "discord",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\discord"
+        ],
+        "macos": [
+          "~/Library/Application Support/discord"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Discord"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "icon": "zoom",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Zoom"
+        ],
+        "macos": [
+          "~/Library/Application Support/zoom.us"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Zoom"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "tencent-meeting",
+      "name": "腾讯会议",
+      "icon": "meeting",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Tencent\\WeMeet"
+        ],
+        "macos": [
+          "~/Library/Application Support/Tencent/WeMeet"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "wemeet"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "vscode-extensions",
+      "name": "VS Code 扩展",
+      "icon": "vscode",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.vscode\\extensions"
+        ],
+        "macos": [
+          "~/.vscode/extensions"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Code"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "cursor-extensions",
+      "name": "Cursor 扩展",
+      "icon": "cursor",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.cursor\\extensions"
+        ],
+        "macos": [
+          "~/.cursor/extensions"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Cursor"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "nuget-cache",
+      "name": "NuGet 缓存",
+      "icon": "nuget",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\.nuget\\packages"
+        ],
+        "macos": [
+          "~/.nuget/packages"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "electron-cache",
+      "name": "Electron 缓存",
+      "icon": "electron",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\electron\\Cache"
+        ],
+        "macos": [
+          "~/Library/Caches/electron"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "docker-wsl-data",
+      "name": "Docker WSL 数据",
+      "icon": "docker",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Docker\\wsl"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Docker Desktop",
+        "wslservice"
+      ],
+      "stopCommand": {
+        "windows": "wsl --shutdown",
+        "macos": ""
+      },
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "anaconda",
+      "name": "Anaconda",
+      "icon": "python",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\anaconda3",
+          "%USERPROFILE%\\miniconda3"
+        ],
+        "macos": [
+          "~/anaconda3",
+          "~/miniconda3"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "node-modules-global",
+      "name": "全局 node_modules",
+      "icon": "node",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\npm\\node_modules"
+        ],
+        "macos": [
+          "~/.npm-global/lib/node_modules"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "homebrew-cache",
+      "name": "Homebrew 缓存",
+      "icon": "brew",
+      "category": "runtime",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Caches/Homebrew"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "qqnt",
+      "name": "QQNT",
+      "icon": "qq",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Tencent\\QQNT"
+        ],
+        "macos": [
+          "~/Library/Application Support/Tencent/QQNT"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "QQ"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "tim",
+      "name": "TIM",
+      "icon": "tim",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Tencent\\TIM"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "TIM"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "bilibili",
+      "name": "哔哩哔哩",
+      "icon": "bilibili",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\bili"
+        ],
+        "macos": [
+          "~/Library/Application Support/bili"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "bilibili"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "icon": "obsidian",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\obsidian"
+        ],
+        "macos": [
+          "~/Library/Application Support/obsidian"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Obsidian"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "evernote",
+      "name": "印象笔记",
+      "icon": "evernote",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\印象笔记",
+          "%APPDATA%\\Evernote"
+        ],
+        "macos": [
+          "~/Library/Application Support/Evernote"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Evernote"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "foxit-reader",
+      "name": "Foxit PDF Reader",
+      "icon": "foxit",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Foxit Reader"
+        ],
+        "macos": [
+          "~/Library/Application Support/Foxit Reader"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "FoxitReader"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "wechat-work",
+      "name": "企业微信",
+      "icon": "wechat-work",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Tencent\\WXWork"
+        ],
+        "macos": [
+          "~/Library/Application Support/WXWork"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "WXWork"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "xmind",
+      "name": "XMind",
+      "icon": "xmind",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\XMind"
+        ],
+        "macos": [
+          "~/Library/Application Support/XMind"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "XMind"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "icon": "postman",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Postman"
+        ],
+        "macos": [
+          "~/Library/Application Support/Postman"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Postman"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "insomnia",
+      "name": "Insomnia",
+      "icon": "insomnia",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Insomnia"
+        ],
+        "macos": [
+          "~/Library/Application Support/Insomnia"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Insomnia"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "icon": "figma",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Figma"
+        ],
+        "macos": [
+          "~/Library/Application Support/Figma"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Figma"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "sketch",
+      "name": "Sketch",
+      "icon": "sketch",
+      "category": "design",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Application Support/com.bohemiancoding.sketch3"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Sketch"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "gog-galaxy",
+      "name": "GOG Galaxy",
+      "icon": "gog",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "C:\\Program Files (x86)\\GOG Galaxy\\Games"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "GalaxyClient"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "riot-client",
+      "name": "Riot Client",
+      "icon": "riot",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Riot Games"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "RiotClient"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "battle-net",
+      "name": "战网",
+      "icon": "battlenet",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "%PROGRAMDATA%\\Blizzard Entertainment"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Battle.net"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "origin",
+      "name": "EA Origin",
+      "icon": "origin",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "%PROGRAMDATA%\\Origin"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Origin"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "115-netdisk",
+      "name": "115 网盘",
+      "icon": "115",
+      "category": "cloud",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\115\\Chrome"
+        ],
+        "macos": [
+          "~/Library/Application Support/115"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "115"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "tencent-doc",
+      "name": "腾讯文档",
+      "icon": "tencent-doc",
+      "category": "cloud",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Tencent\\Docs"
+        ],
+        "macos": [
+          "~/Library/Application Support/Tencent Docs"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Docs"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "feishu-cache",
+      "name": "飞书缓存",
+      "icon": "lark",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\LarkShell\\sdk_storage\\LarkCache"
+        ],
+        "macos": [
+          "~/Library/Application Support/LarkShell/sdk_storage/LarkCache"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Lark",
+        "Feishu"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [
+        "*.log"
+      ],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "claude-desktop",
+      "name": "Claude Desktop",
+      "icon": "claude",
+      "category": "ai",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Claude"
+        ],
+        "macos": [
+          "~/Library/Application Support/Claude"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Claude"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "stable-diffusion",
+      "name": "Stable Diffusion 模型",
+      "icon": "sd",
+      "category": "ai",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.cache\\huggingface"
+        ],
+        "macos": [
+          "~/.cache/huggingface"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "qqmusic",
+      "name": "QQ音乐",
+      "icon": "qqmusic",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Tencent\\QQMusic"
+        ],
+        "macos": [
+          "~/Library/Containers/com.kugou.kugou"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "QQMusic"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "kugou",
+      "name": "酷狗音乐",
+      "icon": "kugou",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\KuGou8"
+        ],
+        "macos": [
+          "~/Library/Containers/com.kugou.kugou"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "KuGou"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "microsoft-office-cache",
+      "name": "Office 缓存",
+      "icon": "office",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Microsoft\\Office\\UnsavedFiles"
+        ],
+        "macos": [
+          "~/Library/Containers/com.microsoft.Excel",
+          "~/Library/Containers/com.microsoft.Word"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "WINWORD",
+        "EXCEL",
+        "POWERPNT"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "wondershare",
+      "name": "万兴喵影",
+      "icon": "wondershare",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Wondershare"
+        ],
+        "macos": [
+          "~/Library/Application Support/Wondershare"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Wondershare Filmora"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "jdownloader",
+      "name": "JDownloader",
+      "icon": "jdownloader",
+      "category": "cloud",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\JDownloader 2.0"
+        ],
+        "macos": [
+          "~/Library/Application Support/JDownloader 2.0"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "JDownloader2"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "motrix",
+      "name": "Motrix 下载",
+      "icon": "motrix",
+      "category": "cloud",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Motrix"
+        ],
+        "macos": [
+          "~/Library/Application Support/Motrix"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Motrix"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "eagle",
+      "name": "Eagle 素材库",
+      "icon": "eagle",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Eagle"
+        ],
+        "macos": [
+          "~/Library/Application Support/Eagle"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Eagle"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "iterm2",
+      "name": "iTerm2",
+      "icon": "iterm",
+      "category": "development",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Application Support/iTerm2"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "iTerm"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "github-desktop",
+      "name": "GitHub Desktop",
+      "icon": "github",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\GitHub Desktop"
+        ],
+        "macos": [
+          "~/Library/Application Support/GitHub Desktop"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "GitHub Desktop"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "sourcetree",
+      "name": "SourceTree",
+      "icon": "sourcetree",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Atlassian\\SourceTree"
+        ],
+        "macos": [
+          "~/Library/Application Support/SourceTree"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "SourceTree"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "docker-images",
+      "name": "Docker 镜像",
+      "icon": "docker",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Docker\\wsl\\data"
+        ],
+        "macos": [
+          "~/Library/Containers/com.docker.docker/Data"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Docker Desktop",
+        "com.docker.service"
+      ],
+      "stopCommand": {
+        "windows": "wsl --shutdown && net stop com.docker.service",
+        "macos": "osascript -e 'quit app \"Docker\"'"
+      },
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "vmware",
+      "name": "VMware 虚拟机",
+      "icon": "vmware",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\Documents\\Virtual Machines"
+        ],
+        "macos": [
+          "~/Documents/Virtual Machines"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "vmware",
+        "vmware-vmx"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "virtualbox",
+      "name": "VirtualBox VM",
+      "icon": "virtualbox",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\VirtualBox VMs"
+        ],
+        "macos": [
+          "~/VirtualBox VMs"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "VirtualBox",
+        "VBoxSVC"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "zed",
+      "name": "Zed Editor",
+      "icon": "zed",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Zed"
+        ],
+        "macos": [
+          "~/Library/Application Support/Zed"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "zed"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "neovim",
+      "name": "Neovim 配置",
+      "icon": "neovim",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\nvim-data"
+        ],
+        "macos": [
+          "~/.local/share/nvim"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "nvim"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "emacs",
+      "name": "Emacs 配置",
+      "icon": "emacs",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\.emacs.d"
+        ],
+        "macos": [
+          "~/.emacs.d"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "emacs"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "sublime",
+      "name": "Sublime Text",
+      "icon": "sublime",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Sublime Text"
+        ],
+        "macos": [
+          "~/Library/Application Support/Sublime Text"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "subl"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "localstack",
+      "name": "LocalStack",
+      "icon": "localstack",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\localstack"
+        ],
+        "macos": [
+          "~/.localstack"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "vercel-cli",
+      "name": "Vercel CLI 缓存",
+      "icon": "vercel",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\com.vercel.cli"
+        ],
+        "macos": [
+          "~/Library/Caches/com.vercel.cli"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "android-sdk",
+      "name": "Android SDK",
+      "icon": "android",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Android\\Sdk"
+        ],
+        "macos": [
+          "~/Library/Android/sdk"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "ios-simulator",
+      "name": "iOS 模拟器",
+      "icon": "ios",
+      "category": "development",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Developer/CoreSimulator/Devices"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Simulator"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "xcode-deriveddata",
+      "name": "Xcode DerivedData",
+      "icon": "xcode",
+      "category": "development",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Developer/Xcode/DerivedData"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Xcode"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "xcode-archives",
+      "name": "Xcode Archives",
+      "icon": "xcode",
+      "category": "development",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Developer/Xcode/Archives"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Xcode"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "windows-store-cache",
+      "name": "Windows Store 缓存",
+      "icon": "store",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalCache"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "windows-update-cache",
+      "name": "Windows Update 缓存",
+      "icon": "update",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "C:\\Windows\\SoftwareDistribution\\Download"
+        ],
+        "macos": []
+      },
+      "safeToMove": false,
+      "needStopProcesses": [
+        "wuauserv"
+      ],
+      "stopCommand": {
+        "windows": "net stop wuauserv",
+        "macos": ""
+      },
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "windows-old",
+      "name": "Windows.old 旧系统",
+      "icon": "windows-old",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "C:\\Windows.old"
+        ],
+        "macos": []
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "hibernation-file",
+      "name": "休眠文件",
+      "icon": "hibernate",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "C:\\hiberfil.sys"
+        ],
+        "macos": []
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": {
+        "windows": "powercfg /hibernate off",
+        "macos": ""
+      },
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "pagefile-sys",
+      "name": "页面文件",
+      "icon": "pagefile",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "C:\\pagefile.sys"
+        ],
+        "macos": []
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "delivery-optimization",
+      "name": "传递优化缓存",
+      "icon": "delivery",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "%WinDir%\\ServiceProfiles\\NetworkService\\AppData\\Local\\Microsoft\\Windows\\DeliveryOptimization"
+        ],
+        "macos": []
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "prefetch",
+      "name": "Windows Prefetch",
+      "icon": "prefetch",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "C:\\Windows\\Prefetch"
+        ],
+        "macos": []
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "edge-update-cache",
+      "name": "Edge 更新缓存",
+      "icon": "edge",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "%PROGRAMDATA%\\Microsoft\\EdgeUpdate\\Download"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "MicrosoftEdgeUpdate"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "chrome-update-cache",
+      "name": "Chrome 更新缓存",
+      "icon": "chrome",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Google\\ChromeUpdate\\Download"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "GoogleUpdate"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "adobe-creative-cloud",
+      "name": "Adobe Creative Cloud",
+      "icon": "adobe",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Adobe\\Creative Cloud"
+        ],
+        "macos": [
+          "~/Library/Application Support/Adobe/Creative Cloud"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Creative Cloud",
+        "CCXProcess",
+        "CCLibrary"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "adobe-media-cache",
+      "name": "Adobe 媒体缓存",
+      "icon": "adobe",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\AppData\\Roaming\\Adobe\\Common\\Media Cache"
+        ],
+        "macos": [
+          "~/Library/Application Support/Adobe/Common/Media Cache"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Adobe Premiere",
+        "AfterFX",
+        "Photoshop"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "fontexplorer",
+      "name": "FontExplorer X",
+      "icon": "font",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\FontExplorer X"
+        ],
+        "macos": [
+          "~/Library/Application Support/FontExplorer X"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "FontExplorer"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "cocoa-cache",
+      "name": "macOS 缓存",
+      "icon": "macos",
+      "category": "system",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Caches"
+        ]
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [
+        "com.apple.*"
+      ],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "homebrew-versions",
+      "name": "Homebrew 版本",
+      "icon": "brew",
+      "category": "runtime",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "/opt/homebrew/Cellar",
+          "/usr/local/Cellar"
+        ]
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "pyenv-versions",
+      "name": "Pyenv Python 版本",
+      "icon": "python",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.pyenv\\versions"
+        ],
+        "macos": [
+          "~/.pyenv/versions"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "nvm-versions",
+      "name": "NVM Node 版本",
+      "icon": "node",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\nvm\\nodejs"
+        ],
+        "macos": [
+          "~/.nvm/versions"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "rustup-toolchains",
+      "name": "Rustup 工具链版本",
+      "icon": "rust",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.rustup\\toolchains"
+        ],
+        "macos": [
+          "~/.rustup/toolchains"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "cargo-registry",
+      "name": "Cargo 注册表缓存",
+      "icon": "rust",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.cargo\\registry"
+        ],
+        "macos": [
+          "~/.cargo/registry"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "gem-cache",
+      "name": "Ruby Gem 缓存",
+      "icon": "ruby",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\ruby\\gems"
+        ],
+        "macos": [
+          "~/.gem"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "composer-cache",
+      "name": "Composer 缓存",
+      "icon": "composer",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Composer"
+        ],
+        "macos": [
+          "~/.composer/cache"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "docker-buildkit",
+      "name": "Docker BuildKit 缓存",
+      "icon": "docker",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Docker\\wsl\\buildkit"
+        ],
+        "macos": [
+          "~/Library/Containers/com.docker.docker/Data/buildkit"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Docker Desktop"
+      ],
+      "stopCommand": {
+        "windows": "docker builder prune -f",
+        "macos": "docker builder prune -f"
+      },
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "pipenv-cache",
+      "name": "Pipenv 缓存",
+      "icon": "python",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\pipenv\\cache"
+        ],
+        "macos": [
+          "~/.local/share/pipenv/cache"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "poetry-cache",
+      "name": "Poetry 缓存",
+      "icon": "python",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\pypoetry\\cache"
+        ],
+        "macos": [
+          "~/Library/Caches/pypoetry"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "terraform-cache",
+      "name": "Terraform 缓存",
+      "icon": "terraform",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\terraform.d"
+        ],
+        "macos": [
+          "~/.terraform.d"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "ansible-cache",
+      "name": "Ansible 缓存",
+      "icon": "ansible",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.ansible"
+        ],
+        "macos": [
+          "~/.ansible"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "vagrant-boxes",
+      "name": "Vagrant Boxes",
+      "icon": "vagrant",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.vagrant.d"
+        ],
+        "macos": [
+          "~/.vagrant.d"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Vagrant"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "minikube",
+      "name": "Minikube",
+      "icon": "minikube",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\minikube"
+        ],
+        "macos": [
+          "~/.minikube"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "minikube"
+      ],
+      "stopCommand": {
+        "windows": "minikube stop",
+        "macos": "minikube stop"
+      },
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "kind-clusters",
+      "name": "Kind 集群",
+      "icon": "kind",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.kind"
+        ],
+        "macos": [
+          "~/.kind"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "obs-studio-recordings",
+      "name": "OBS 录制文件",
+      "icon": "obs",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\Videos\\OBS"
+        ],
+        "macos": [
+          "~/Movies/OBS"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "obs64"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "steam-workshop",
+      "name": "Steam 创意工坊",
+      "icon": "steam",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "C:\\Program Files (x86)\\Steam\\steamapps\\workshop"
+        ],
+        "macos": [
+          "~/Library/Application Support/Steam/steamapps/workshop"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "steam"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "epic-manifests",
+      "name": "Epic 游戏清单",
+      "icon": "epic",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "C:\\ProgramData\\Epic\\EpicGamesLauncher\\Data\\Manifests"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "EpicGamesLauncher"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "league-of-legends",
+      "name": "英雄联盟",
+      "icon": "lol",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "C:\\Riot Games\\League of Legends"
+        ],
+        "macos": [
+          "/Applications/League of Legends.app/Contents/LoL"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "LeagueClient"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "valorant",
+      "name": "Valorant",
+      "icon": "valorant",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "C:\\Riot Games\\VALORANT"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "VALORANT-Win64-Shipping"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft",
+      "icon": "minecraft",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\.minecraft"
+        ],
+        "macos": [
+          "~/Library/Application Support/minecraft"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "javaw",
+        "JavaAppLauncher"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "battlenet-games",
+      "name": "战网游戏",
+      "icon": "battlenet",
+      "category": "game",
+      "paths": {
+        "windows": [
+          "C:\\Program Files (x86)\\Blizzard Games"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Battle.net"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "wechat-files",
+      "name": "微信文件",
+      "icon": "wechat",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\Documents\\WeChat Files"
+        ],
+        "macos": [
+          "~/Library/Containers/com.tencent.xinWeChat/Data/Library/Application Support/com.tencent.xinWeChat/2.0b4.0.9"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "WeChat",
+        "Weixin"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "qq-files",
+      "name": "QQ 文件",
+      "icon": "qq",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\Documents\\Tencent Files"
+        ],
+        "macos": [
+          "~/Library/Containers/com.tencent.qq/Data/Library/Application Support/QQ"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "QQ"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "dingtalk-files",
+      "name": "钉钉文件",
+      "icon": "dingtalk",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\Documents\\DingTalk"
+        ],
+        "macos": [
+          "~/Documents/DingTalk"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "DingTalk"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "lark-files",
+      "name": "飞书文件",
+      "icon": "lark",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\Documents\\LarkDocs"
+        ],
+        "macos": [
+          "~/Documents/LarkDocs"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Lark",
+        "Feishu"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "vscode-server",
+      "name": "VS Code Server",
+      "icon": "vscode",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.vscode-server"
+        ],
+        "macos": [
+          "~/.vscode-server"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "jetbrains-plugins",
+      "name": "JetBrains 插件",
+      "icon": "jetbrains",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\JetBrains\\plugins"
+        ],
+        "macos": [
+          "~/Library/Application Support/JetBrains/plugins"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "idea64",
+        "pycharm64",
+        "webstorm64"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "android-avd",
+      "name": "Android 模拟器",
+      "icon": "android",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.android\\avd"
+        ],
+        "macos": [
+          "~/.android/avd"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "emulator",
+        "qemu-system-x86_64"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "gradle-daemon",
+      "name": "Gradle Daemon 日志",
+      "icon": "gradle",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.gradle\\daemon"
+        ],
+        "macos": [
+          "~/.gradle/daemon"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "npm-global-packages",
+      "name": "npm 全局包",
+      "icon": "npm",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\npm"
+        ],
+        "macos": [
+          "~/.npm-global"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "deno-cache",
+      "name": "Deno 缓存",
+      "icon": "deno",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\deno"
+        ],
+        "macos": [
+          "~/Library/Caches/deno"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "bun-install-cache",
+      "name": "Bun 安装缓存",
+      "icon": "bun",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.bun\\install\\cache"
+        ],
+        "macos": [
+          "~/.bun/install/cache"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "pnpm-store-v3",
+      "name": "pnpm Store v3",
+      "icon": "pnpm",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\pnpm\\store"
+        ],
+        "macos": [
+          "~/Library/pnpm/store"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "yarn-offline-mirror",
+      "name": "Yarn 离线镜像",
+      "icon": "yarn",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Yarn\\offline-mirror"
+        ],
+        "macos": [
+          "~/Library/Caches/Yarn/offline-mirror"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "selenium-drivers",
+      "name": "Selenium 驱动",
+      "icon": "selenium",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\selenium"
+        ],
+        "macos": [
+          "~/.cache/selenium"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "puppeteer-cache",
+      "name": "Puppeteer 浏览器",
+      "icon": "puppeteer",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.cache\\puppeteer"
+        ],
+        "macos": [
+          "~/.cache/puppeteer"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "obsidian-vault",
+      "name": "Obsidian Vault",
+      "icon": "obsidian",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\Documents\\Obsidian Vault"
+        ],
+        "macos": [
+          "~/Documents/Obsidian Vault"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Obsidian"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [
+        ".obsidian/workspace.json"
+      ],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "notion-exports",
+      "name": "Notion 导出",
+      "icon": "notion",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\Documents\\Notion Exports"
+        ],
+        "macos": [
+          "~/Documents/Notion Exports"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "zotero",
+      "name": "Zotero 文献库",
+      "icon": "zotero",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Zotero\\Zotero\\Profiles"
+        ],
+        "macos": [
+          "~/Library/Application Support/Zotero"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "zotero"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "endnote",
+      "name": "EndNote",
+      "icon": "endnote",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\EndNote"
+        ],
+        "macos": [
+          "~/Library/Application Support/EndNote"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "EndNote"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "warp-terminal",
+      "name": "Warp Terminal",
+      "icon": "warp",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\warp"
+        ],
+        "macos": [
+          "~/Library/Application Support/dev.warp.Warp-Stable"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "warp"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "alacritty",
+      "name": "Alacritty",
+      "icon": "alacritty",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\alacritty"
+        ],
+        "macos": [
+          "~/Library/Application Support/alacritty"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "alacritty"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "wezterm",
+      "name": "WezTerm",
+      "icon": "wezterm",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\wezterm"
+        ],
+        "macos": [
+          "~/Library/Application Support/wezterm"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "wezterm-gui"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "powershell-modules",
+      "name": "PowerShell 模块",
+      "icon": "powershell",
+      "category": "system",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\Documents\\PowerShell\\Modules",
+          "%ProgramFiles%\\PowerShell\\Modules"
+        ],
+        "macos": [
+          "~/.local/share/powershell/Modules"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "windows-sdk",
+      "name": "Windows SDK",
+      "icon": "windows-sdk",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "C:\\Program Files (x86)\\Windows Kits\\10"
+        ],
+        "macos": []
+      },
+      "safeToMove": false,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "visual-studio-cache",
+      "name": "Visual Studio 缓存",
+      "icon": "vs",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Microsoft\\VisualStudio"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "devenv"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "visual-studio-components",
+      "name": "VS 组件缓存",
+      "icon": "vs",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "C:\\ProgramData\\Microsoft\\VisualStudio\\Packages"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "devenv"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "eclipse-workspace",
+      "name": "Eclipse 工作区",
+      "icon": "eclipse",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\workspace"
+        ],
+        "macos": [
+          "~/workspace"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "eclipse"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [
+        ".metadata/.log"
+      ],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "intellij-logs",
+      "name": "IntelliJ 日志",
+      "icon": "jetbrains",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\JetBrains\\IntelliJIdea\\log"
+        ],
+        "macos": [
+          "~/Library/Logs/JetBrains/IntelliJIdea"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "idea64"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "android-studio-avd",
+      "name": "Android Studio AVD",
+      "icon": "android",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.android\\avd"
+        ],
+        "macos": [
+          "~/.android/avd"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "emulator",
+        "studio64"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "flutter-sdk",
+      "name": "Flutter SDK",
+      "icon": "flutter",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\flutter"
+        ],
+        "macos": [
+          "~/flutter"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "pub-cache",
+      "name": "Dart Pub 缓存",
+      "icon": "dart",
+      "category": "runtime",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Pub\\Cache"
+        ],
+        "macos": [
+          "~/.pub-cache"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "cocoapods-cache",
+      "name": "CocoaPods 缓存",
+      "icon": "cocoapods",
+      "category": "runtime",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Caches/CocoaPods"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "unity-cache",
+      "name": "Unity 缓存",
+      "icon": "unity",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Unity"
+        ],
+        "macos": [
+          "~/Library/Unity"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Unity"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "unreal-engine",
+      "name": "Unreal Engine",
+      "icon": "unreal",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\UnrealEngine"
+        ],
+        "macos": [
+          "~/Library/Application Support/Epic/UnrealEngine"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "UE4Editor",
+        "UE5Editor"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "godot-projects",
+      "name": "Godot 项目缓存",
+      "icon": "godot",
+      "category": "design",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Godot"
+        ],
+        "macos": [
+          "~/Library/Application Support/Godot"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "godot"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird",
+      "icon": "thunderbird",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Thunderbird"
+        ],
+        "macos": [
+          "~/Library/Thunderbird"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "thunderbird"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "foxmail",
+      "name": "Foxmail",
+      "icon": "foxmail",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Foxmail"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Foxmail"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "outlook-cache",
+      "name": "Outlook 缓存",
+      "icon": "outlook",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Microsoft\\Outlook"
+        ],
+        "macos": [
+          "~/Library/Group Containers/UBF8T346G9.Office/Outlook"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "OUTLOOK"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "typora",
+      "name": "Typora",
+      "icon": "typora",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Typora"
+        ],
+        "macos": [
+          "~/Library/Application Support/abnerworks.Typora"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Typora"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "logseq",
+      "name": "Logseq",
+      "icon": "logseq",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\logseq"
+        ],
+        "macos": [
+          "~/Library/Application Support/logseq"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Logseq"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "anki",
+      "name": "Anki 记忆卡",
+      "icon": "anki",
+      "category": "office",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Anki2"
+        ],
+        "macos": [
+          "~/Library/Application Support/Anki2"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "anki"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "codeblocks",
+      "name": "Code::Blocks",
+      "icon": "codeblocks",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\codeblocks"
+        ],
+        "macos": [
+          "~/Library/Application Support/codeblocks"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "codeblocks"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "eclipse-plugins",
+      "name": "Eclipse 插件",
+      "icon": "eclipse",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%USERPROFILE%\\.eclipse"
+        ],
+        "macos": [
+          "~/.eclipse"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "eclipse"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "docker-volumes",
+      "name": "Docker Volumes",
+      "icon": "docker",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Docker\\wsl\\data\\volumes"
+        ],
+        "macos": [
+          "~/Library/Containers/com.docker.docker/Data/volumes"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Docker Desktop"
+      ],
+      "stopCommand": {
+        "windows": "wsl --shutdown",
+        "macos": "osascript -e 'quit app \"Docker\"'"
+      },
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "colima",
+      "name": "Colima",
+      "icon": "colima",
+      "category": "container",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/.colima"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "colima"
+      ],
+      "stopCommand": {
+        "windows": "",
+        "macos": "colima stop"
+      },
+      "excludePatterns": [],
+      "minSizeMB": 2048
+    },
+    {
+      "id": "podman",
+      "name": "Podman",
+      "icon": "podman",
+      "category": "container",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\podman"
+        ],
+        "macos": [
+          "~/.local/share/containers/podman"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "podman"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "safari-cache",
+      "name": "Safari 缓存",
+      "icon": "safari",
+      "category": "browser",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Caches/com.apple.Safari"
+        ]
+      },
+      "safeToMove": false,
+      "needStopProcesses": [
+        "Safari"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "brave-browser",
+      "name": "Brave 浏览器",
+      "icon": "brave",
+      "category": "browser",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data"
+        ],
+        "macos": [
+          "~/Library/Application Support/BraveSoftware/Brave-Browser"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "brave"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "opera-browser",
+      "name": "Opera 浏览器",
+      "icon": "opera",
+      "category": "browser",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Opera Software\\Opera Stable"
+        ],
+        "macos": [
+          "~/Library/Application Support/com.operasoftware.Opera"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "opera"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "vivaldi-browser",
+      "name": "Vivaldi 浏览器",
+      "icon": "vivaldi",
+      "category": "browser",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Vivaldi\\User Data"
+        ],
+        "macos": [
+          "~/Library/Application Support/Vivaldi"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "vivaldi"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "arc-browser",
+      "name": "Arc 浏览器",
+      "icon": "arc",
+      "category": "browser",
+      "paths": {
+        "windows": [
+          "%LOCALAPPDATA%\\Arc\\User Data"
+        ],
+        "macos": [
+          "~/Library/Application Support/Arc"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Arc"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "warp-drive",
+      "name": "Warp Drive",
+      "icon": "warp",
+      "category": "development",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\warp\\drive"
+        ],
+        "macos": [
+          "~/Library/Application Support/dev.warp.Warp-Stable/drive"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "warp"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "raycast",
+      "name": "Raycast",
+      "icon": "raycast",
+      "category": "other",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Application Support/com.raycast.macos"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Raycast"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "alfred",
+      "name": "Alfred",
+      "icon": "alfred",
+      "category": "other",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Application Support/Alfred"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Alfred"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "rectangle",
+      "name": "Rectangle",
+      "icon": "rectangle",
+      "category": "other",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Application Support/com.knollsoft.Rectangle"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Rectangle"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "bartender",
+      "name": "Bartender",
+      "icon": "bartender",
+      "category": "other",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Application Support/com.surteesstudios.Bartender"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Bartender"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "shottr",
+      "name": "Shottr 截图",
+      "icon": "shottr",
+      "category": "other",
+      "paths": {
+        "windows": [],
+        "macos": [
+          "~/Library/Application Support/com.shottr"
+        ]
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Shottr"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "snipaste",
+      "name": "Snipaste",
+      "icon": "snipaste",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Snipaste"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Snipaste"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "everything",
+      "name": "Everything 搜索",
+      "icon": "everything",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Everything"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Everything"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    },
+    {
+      "id": "listary",
+      "name": "Listary",
+      "icon": "listary",
+      "category": "other",
+      "paths": {
+        "windows": [
+          "%APPDATA%\\Listary"
+        ],
+        "macos": []
+      },
+      "safeToMove": true,
+      "needStopProcesses": [
+        "Listary"
+      ],
+      "stopCommand": null,
+      "excludePatterns": [],
+      "minSizeMB": 1024
+    }
+  ]
+}
