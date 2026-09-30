@@ -175,9 +175,17 @@ impl Platform {
         use std::ffi::OsString;
         use std::os::windows::ffi::OsStringExt;
 
-        // 调用 GetLogicalDriveStringsW
+        const DRIVE_UNKNOWN: u32 = 0;
+        const DRIVE_NO_ROOT_DIR: u32 = 1;
+        const DRIVE_REMOVABLE: u32 = 2;
+        const DRIVE_FIXED: u32 = 3;
+        const DRIVE_NETWORK: u32 = 4;
+        const DRIVE_CDROM: u32 = 5;
+        const DRIVE_RAMDISK: u32 = 6;
+
         extern "system" {
             fn GetLogicalDriveStringsW(len: u32, buffer: *mut u16) -> u32;
+            fn GetDriveTypeW(root_path: *const u16) -> u32;
             fn GetDiskFreeSpaceExW(
                 directory: *const u16,
                 free_bytes: *mut u64,
@@ -203,11 +211,24 @@ impl Platform {
                         .to_string();
                     let drive_letter = drive_str.trim_end_matches('\\').to_string();
 
+                    let wide: Vec<u16> = drive_str.encode_utf16().chain(std::iter::once(0)).collect();
+                    let drive_type = GetDriveTypeW(wide.as_ptr());
+
+                    let is_local = drive_type == DRIVE_FIXED || drive_type == DRIVE_REMOVABLE;
+                    if !is_local {
+                        log::debug!(
+                            "跳过非本地磁盘: {} (type={})",
+                            drive_letter,
+                            drive_type
+                        );
+                        start += e + 1;
+                        continue;
+                    }
+
                     let mut free_bytes: u64 = 0;
                     let mut total_bytes: u64 = 0;
                     let mut total_free: u64 = 0;
 
-                    let wide: Vec<u16> = drive_str.encode_utf16().chain(std::iter::once(0)).collect();
                     let ok = GetDiskFreeSpaceExW(
                         wide.as_ptr(),
                         &mut free_bytes,
@@ -216,7 +237,12 @@ impl Platform {
                     );
 
                     if ok != 0 {
-                        let is_system = drive_letter == "C:";
+                        let is_system = drive_letter.eq_ignore_ascii_case("C:");
+                        let type_label = if drive_type == DRIVE_REMOVABLE {
+                            "removable"
+                        } else {
+                            "local"
+                        };
                         disks.push(crate::models::DiskInfo {
                             drive_letter: drive_letter.clone(),
                             label: drive_letter,
@@ -224,7 +250,7 @@ impl Platform {
                             used_bytes: total_bytes - free_bytes,
                             free_bytes,
                             is_system,
-                            disk_type: "local".to_string(),
+                            disk_type: type_label.to_string(),
                         });
                     }
 

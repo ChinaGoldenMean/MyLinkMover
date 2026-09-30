@@ -84,7 +84,7 @@ const navItems = [
       <!-- 路由视图 (keep-alive 缓存首页，避免切回时重新扫描) -->
       <div class="flex-1 overflow-y-auto p-6">
         <RouterView v-slot="{ Component }">
-          <keep-alive include="DashboardView">
+          <keep-alive include="DashboardView,MigratedView">
             <component :is="Component" />
           </keep-alive>
         </RouterView>

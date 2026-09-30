@@ -7,7 +7,11 @@ echo   LinkMover Build Script
 echo ============================================
 echo.
 
-cd /d E:\ai\LinkMover
+cd /d E:\ai\MyLinkMover
+
+:: Add full MinGW-w64 binutils (gcc/as/dlltool/ld) to PATH
+set "MINGW_BIN=C:\Users\litiewang\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin"
+set "PATH=%MINGW_BIN%;%PATH%"
 
 echo [1/2] Building frontend (npm run build)...
 call npm run build
@@ -36,6 +40,6 @@ echo ============================================
 echo.
 
 :: Open the output folder in Explorer
-explorer "E:\ai\LinkMover\src-tauri\target\release"
+explorer "E:\ai\MyLinkMover\src-tauri\target\release"
 
 pause

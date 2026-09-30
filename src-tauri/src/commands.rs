@@ -515,10 +515,14 @@ pub fn restore_link(
 /// 获取所有可用磁盘的信息。
 ///
 /// 前端调用: `invoke("get_disk_info")`
+///
+/// 磁盘枚举可能因可移动介质未就绪而阻塞，使用 `spawn_blocking` 移出主线程。
 #[tauri::command]
-pub fn get_disk_info() -> Result<Vec<DiskInfo>, String> {
+pub async fn get_disk_info() -> Result<Vec<DiskInfo>, String> {
     log::info!("获取磁盘信息");
-    let disks = Platform::list_disks();
+    let disks = tokio::task::spawn_blocking(Platform::list_disks)
+        .await
+        .map_err(|e| format!("磁盘枚举线程异常: {}", e))?;
     log::info!("找到 {} 个磁盘", disks.len());
     Ok(disks)
 }
@@ -559,12 +563,15 @@ pub fn verify_link(path: String) -> Result<bool, String> {
 /// 通过重新扫描规则库，筛选出状态为 `Migrated`（已是链接）的项目。
 ///
 /// 前端调用: `invoke("get_migrated_list")`
+///
+/// 全量扫描属于重 I/O 操作，使用 `spawn_blocking` 移出主线程，避免冻结 UI。
 #[tauri::command]
-pub fn get_migrated_list() -> Result<Vec<MigratedItem>, String> {
+pub async fn get_migrated_list() -> Result<Vec<MigratedItem>, String> {
     log::info!("获取已迁移列表");
 
-    let scanner = Scanner::new();
-    let scan_results = scanner.scan();
+    let migrated = tokio::task::spawn_blocking(|| {
+        let scanner = Scanner::new();
+        let scan_results = scanner.scan();
 
     let migrated: Vec<MigratedItem> = scan_results
         .into_iter()
@@ -589,6 +596,11 @@ pub fn get_migrated_list() -> Result<Vec<MigratedItem>, String> {
             }
         })
         .collect();
+
+        migrated
+    })
+    .await
+    .map_err(|e| format!("扫描线程异常: {}", e))?;
 
     log::info!("找到 {} 个已迁移项", migrated.len());
     Ok(migrated)

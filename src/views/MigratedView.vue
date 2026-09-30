@@ -5,7 +5,7 @@
   @author litiewang
 -->
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onActivated } from 'vue'
 import { useMigrateStore } from '@/stores/migrate'
 import { useScanStore } from '@/stores/scan'
 import { useMigrate } from '@/composables/useMigrate'
@@ -16,6 +16,9 @@ import { openDirectory } from '@/utils/openDir'
 const migrateStore = useMigrateStore()
 const scanStore = useScanStore()
 const { restoreLink, loadMigratedList } = useMigrate()
+
+// 组件名，配合 keep-alive include 使用
+defineOptions({ name: 'MigratedView' })
 
 // ─── 搜索 ──────────────────────────────────────────
 
@@ -155,7 +158,9 @@ function linkTypeLabel(linkType: string): string {
 
 // ─── 生命周期 ──────────────────────────────────────────
 
-onMounted(() => {
+// 组件被 keep-alive 缓存：首次挂载及每次激活时触发。
+// 后端命令已改为异步非阻塞，故每次激活在后台静默刷新即可，UI 不会冻结。
+onActivated(() => {
   loadMigratedList()
 })
 </script>
