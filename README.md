@@ -1,8 +1,18 @@
 # LinkMover — 智能磁盘迁移工具
 
-一款跨平台的磁盘空间管理工具，通过预置 100+ 常见软件路径规则，自动扫描系统盘中的大空间占用目录，一键迁移到其他盘并通过链接（Windows Junction / macOS Symlink）保持原路径可用。
+一款 Windows 磁盘空间管理工具，通过预置 100+ 常见软件路径规则，自动扫描系统盘中的大空间占用目录，一键迁移到其他盘并通过链接（Windows Junction）保持原路径可用。
 
 > **版本**: v1.0.0 · **语言**: 简体中文 / English（规划中）· **授权**: 待确定
+
+---
+
+## 📥 下载安装
+
+前往 GitHub [Releases](https://github.com/ChinaGoldenMean/MyLinkMover/releases) 下载最新版安装包：
+
+- `LinkMover_1.0.0_x64-setup.exe` — Windows 10/11 x64 安装包（NSIS，约 5MB）
+
+下载后双击运行，按安装向导完成安装即可；SHA256 校验值见对应版本的 Release 说明。
 
 ---
 
@@ -11,11 +21,11 @@
 - 🎯 **自动发现** — 内置 100+ 常见软件路径规则（Docker、JetBrains、VS Code、Chrome、飞书、微信、Ollama…），打开即扫
 - ⚡ **一键迁移** — 勾选 → 选目标盘 → 开始，自动完成 拷贝 → 校验 → 删除原目录 → 创建链接
 - 🛡️ **安全无损** — 迁移前进程检测、目标盘空间检查、拷贝后大小校验、失败自动回滚
-- 🔗 **链接保持** — 使用系统原生机制：Windows `mklink /J`（Junction）、macOS `ln -s`（Symlink）
+- 🔗 **链接保持** — 使用系统原生机制：Windows `mklink /J`（Junction）
 - 🔄 **还原功能** — 一键解除链接并将数据搬回原盘
 - 💾 **崩溃恢复** — 断电/崩溃后重启自动检测残留，提示清理或恢复
 - 🌓 **深色模式** — 完整支持浅色/深色/跟随系统
-- 🪶 **轻量安装** — 基于 Tauri 2.0，Windows .msi < 8MB
+- 🪶 **轻量安装** — 基于 Tauri 2.0，Windows NSIS 安装包 < 8MB
 
 ---
 
@@ -24,9 +34,8 @@
 | 平台 | 版本 | 架构 |
 |---|---|---|
 | Windows | 10 (1903+) / 11 | x64 |
-| macOS | 12 Monterey+ | Universal (Intel + Apple Silicon) |
 
-> Linux 支持规划中。
+> 其他平台暂不支持。
 
 ---
 
@@ -57,7 +66,7 @@ LinkMover/
 │   │   ├── scanner.rs             # 扫描引擎（规则匹配 + 目录大小）
 │   │   ├── migrator.rs            # 迁移引擎（拷贝 + 校验 + 回滚）
 │   │   ├── linker.rs              # 链接创建与验证（Junction / Symlink）
-│   │   ├── platform.rs            # 跨平台适配（路径展开、磁盘枚举）
+│   │   ├── platform.rs            # 平台适配（路径展开、磁盘枚举）
 │   │   ├── process_check.rs       # 进程检测与终止
 │   │   ├── rules.rs               # 预置规则库加载
 │   │   └── models.rs              # 数据结构定义（ScanResult / MigrationResult 等）
@@ -97,8 +106,7 @@ LinkMover/
 
 - **Node.js** ≥ 18
 - **Rust** ≥ 1.70（通过 `rustup` 安装）
-- **Windows**: Visual Studio Build Tools（C++ 工具链 + Windows SDK）
-- **macOS**: Xcode Command Line Tools（`xcode-select --install`）
+- **Windows**: Visual Studio Build Tools（C++ 工具链 + Windows SDK），NSIS 打包工具链由 `build-installer.bat` 自动准备
 
 ### 安装依赖
 
@@ -122,7 +130,6 @@ npm run tauri build
 
 构建产物位于 `src-tauri/target/release/bundle/`：
 - Windows: `nsis/LinkMover_1.0.0_x64-setup.exe`
-- macOS: `dmg/LinkMover_1.0.0_aarch64.dmg`（或 universal）
 
 ### 一键构建（Windows）
 
@@ -187,8 +194,7 @@ const unlisten = await listen('progress', (event) => {
   "icon": "docker",
   "category": "development",
   "paths": {
-    "windows": ["%LOCALAPPDATA%\\Docker"],
-    "macos": ["~/Library/Containers/com.docker.docker"]
+    "windows": ["%LOCALAPPDATA%\\Docker"]
   },
   "safeToMove": true,
   "needStopProcesses": ["Docker Desktop", "com.docker.service", "wslservice"],
@@ -236,8 +242,6 @@ const unlisten = await listen('progress', (event) => {
 
 - **Windows 拷贝**: `robocopy <源> <目标> /E /COPYALL /R:1 /W:1 /XJ`（返回码 0-7 均视为成功）
 - **Windows 链接**: `cmd /C mklink /J "<原路径>" "<目标路径>"`
-- **macOS 拷贝**: `ditto <源> <目标>`
-- **macOS 链接**: `std::os::unix::fs::symlink(target, link)`
 - **并行计算**: 使用 `rayon` + `walkdir` 多线程并行计算目录大小
 - **异步执行**: 所有阻塞操作通过 `tokio::task::spawn_blocking` 放入后台线程
 
@@ -245,7 +249,7 @@ const unlisten = await listen('progress', (event) => {
 
 ## 📝 日志
 
-- **位置**: `%APPDATA%\LinkMover\logs\linkmover.log`（Windows）/ `~/Library/Application Support/LinkMover/logs/linkmover.log`（macOS）
+- **位置**: `%APPDATA%\LinkMover\logs\linkmover.log`
 - **级别**: 默认 `info`，设置环境变量 `RUST_LOG=debug` 可开启调试日志
 - **同时输出**: stderr + 文件双写（Release 模式无控制台窗口时文件兜底）
 
@@ -281,8 +285,6 @@ Rust 后端测试规划中（`cargo test`）。
 | 特性 | **LinkMover** | SymMover | Steam Mover | 傲梅分区助手 |
 |---|---|---|---|---|
 | 自动扫描 | ✅ | ❌ | ❌ | ❌ |
-| 预置规则库 | ✅ 100+ | ❌ | ❌ | ❌ |
-| 跨平台 | ✅ Win+Mac | ❌ Win | ❌ Win | ❌ Win |
 | 进程检测 | ✅ | ❌ | ❌ | ❌ |
 | 失败回滚 | ✅ | ❌ | ❌ | 部分 |
 | 还原功能 | ✅ | ✅ | ❌ | ❌ |
