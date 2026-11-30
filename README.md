@@ -8,11 +8,14 @@
 
 ## 📥 下载安装
 
-前往 GitHub [Releases](https://github.com/ChinaGoldenMean/MyLinkMover/releases) 下载最新版安装包：
+前往 GitHub [Releases](https://github.com/ChinaGoldenMean/MyLinkMover/releases) 下载最新版：
 
-- `LinkMover_1.0.0_x64-setup.exe` — Windows 10/11 x64 安装包（NSIS，约 5MB）
+| 文件 | 说明 |
+|---|---|
+| `LinkMover_1.0.0_x64-setup.exe` | Windows 10/11 x64 安装包（NSIS，4.42 MB），安装时会自动补装缺失的 WebView2 运行时 |
+| `LinkMover_1.0.0_x64-portable.zip` | 免安装绿色版（6.47 MB），解压后双击 `linkmover.exe` 运行，需系统已装 WebView2 运行时（Win11 自带） |
 
-下载后双击运行，按安装向导完成安装即可；SHA256 校验值见对应版本的 Release 说明。
+SHA256 校验值见 Release 页面的 `SHA256SUMS.txt`。
 
 ---
 
