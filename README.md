@@ -13,7 +13,7 @@
 | 文件 | 说明 |
 |---|---|
 | `LinkMover_1.0.0_x64-setup.exe` | Windows 10/11 x64 安装包（NSIS，4.42 MB），安装时会自动补装缺失的 WebView2 运行时 |
-| `LinkMover_1.0.0_x64-portable.zip` | 免安装绿色版（6.47 MB），解压后双击 `linkmover.exe` 运行，需系统已装 WebView2 运行时（Win11 自带） |
+| `LinkMover_1.0.0_x64-portable.zip` | 免安装绿色版（5.21 MB），解压后双击 `linkmover.exe` 运行，需系统已装 WebView2 运行时（Win11 自带） |
 
 SHA256 校验值见 Release 页面的 `SHA256SUMS.txt`。
 
